@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#10121b">
+    <title>Image Motion Studio</title>
+    <style>
+        :root {
+            color-scheme: dark;
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: #10121b;
+            color: #f7f7fb;
+            font-synthesis: none;
+            text-rendering: optimizeLegibility;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            min-width: 320px;
+            min-height: 100vh;
+            margin: 0;
+            background:
+                radial-gradient(ellipse at 12% 0%, rgba(108, 91, 255, .18), transparent 34rem),
+                radial-gradient(ellipse at 100% 80%, rgba(41, 204, 184, .1), transparent 30rem),
+                #10121b;
+        }
+
+        button { font: inherit; }
+
+        .app {
+            width: min(1120px, calc(100% - 40px));
+            margin: 0 auto;
+            padding: 48px 0 56px;
+        }
+
+        .eyebrow {
+            margin: 0 0 12px;
+            color: #a99eff;
+            font-size: .75rem;
+            font-weight: 800;
+            letter-spacing: .18em;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: clamp(2.2rem, 6vw, 4.25rem);
+            letter-spacing: -.055em;
+            line-height: 1;
+        }
+
+        .intro {
+            max-width: 570px;
+            margin: 16px 0 30px;
+            color: #a7a9b8;
+            line-height: 1.7;
+        }
+
+        .studio {
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, .1);
+            border-radius: 24px;
+            background: rgba(24, 26, 38, .82);
+            box-shadow: 0 28px 90px rgba(0, 0, 0, .3);
+        }
+
+        .stage {
+            position: relative;
+            display: grid;
+            min-height: 260px;
+            aspect-ratio: 16 / 8.5;
+            overflow: hidden;
+            place-items: center;
+            background: #1c1e2c;
+        }
+
+        .stage::after {
+            position: absolute;
+            inset: 45% 0 0;
+            background: linear-gradient(transparent, rgba(10, 11, 17, .78));
+            content: "";
+            pointer-events: none;
+        }
+
+        .featured-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transform-origin: center;
+        }
+
+        .stage-info {
+            position: absolute;
+            z-index: 1;
+            right: 28px;
+            bottom: 24px;
+            left: 28px;
+            display: flex;
+            align-items: end;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .stage-info h2 {
+            margin: 0 0 5px;
+            font-size: clamp(1.25rem, 3vw, 2rem);
+            letter-spacing: -.03em;
+        }
+
+        .stage-info p {
+            margin: 0;
+            color: #d3d3de;
+            font-size: .9rem;
+        }
+
+        .counter {
+            flex: 0 0 auto;
+            padding: 8px 12px;
+            border: 1px solid rgba(255, 255, 255, .2);
+            border-radius: 999px;
+            background: rgba(15, 16, 24, .45);
+            color: white;
+            font-size: .8rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .stage-nav {
+            position: absolute;
+            z-index: 2;
+            top: 50%;
+            display: grid;
+            width: 42px;
+            height: 42px;
+            transform: translateY(-50%);
+            place-items: center;
+            border: 1px solid rgba(255, 255, 255, .24);
+            border-radius: 50%;
+            background: rgba(15, 16, 24, .52);
+            color: white;
+            cursor: pointer;
+            font-size: 1.3rem;
+            backdrop-filter: blur(12px);
+            transition: background .2s, transform .2s;
+        }
+
+        .stage-nav:hover { background: #705cff; }
+        .stage-nav:active { transform: translateY(-50%) scale(.94); }
+        .previous { left: 18px; }
+        .next { right: 18px; }
+
+        .controls { padding: 22px clamp(16px, 3vw, 30px) 25px; }
+
+        .control-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .control-heading h3 {
+            margin: 0;
+            color: #d8d8e3;
+            font-size: .78rem;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+        }
+
+        .effect-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+        }
+
+        .effect-button, .autoplay-button {
+            min-height: 39px;
+            padding: 9px 14px;
+            border: 1px solid rgba(255, 255, 255, .12);
+            border-radius: 999px;
+            background: #222432;
+            color: #c8c9d4;
+            cursor: pointer;
+            font-size: .82rem;
+            transition: border-color .2s, background .2s, color .2s;
+        }
+
+        .effect-button:hover, .autoplay-button:hover {
+            border-color: #7866ff;
+            color: white;
+        }
+
+        .effect-button[aria-pressed="true"], .autoplay-button[aria-pressed="true"] {
+            border-color: #7866ff;
+            background: #6552e8;
+            color: white;
+        }
+
+        .autoplay-button { white-space: nowrap; }
+
+        .gallery-heading {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 12px;
+            margin: 27px 0 14px;
+        }
+
+        .gallery-heading h2 {
+            margin: 0;
+            font-size: 1rem;
+        }
+
+        .gallery-heading p {
+            margin: 0;
+            color: #8d90a0;
+            font-size: .8rem;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(6, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .thumbnail {
+            overflow: hidden;
+            padding: 0;
+            border: 2px solid transparent;
+            border-radius: 13px;
+            background: #222432;
+            cursor: pointer;
+            text-align: left;
+            transition: border-color .2s, transform .2s, opacity .2s;
+        }
+
+        .thumbnail:hover { transform: translateY(-3px); }
+        .thumbnail[aria-pressed="true"] { border-color: #998bff; }
+        .thumbnail img { display: block; width: 100%; aspect-ratio: 1.55; object-fit: cover; }
+        .thumbnail span { display: block; overflow: hidden; padding: 9px 10px 10px; color: #dfe0e8; font-size: .76rem; text-overflow: ellipsis; white-space: nowrap; }
+
+        button:focus-visible {
+            outline: 3px solid #c0b7ff;
+            outline-offset: 3px;
+        }
+
+        .animate-zoom { animation: zoom-in .75s cubic-bezier(.2, .75, .25, 1) both; }
+        .animate-slide { animation: slide-in .65s cubic-bezier(.2, .75, .25, 1) both; }
+        .animate-rotate { animation: rotate-in .8s cubic-bezier(.2, .75, .25, 1) both; }
+        .animate-float { animation: float-in .8s cubic-bezier(.2, .75, .25, 1) both; }
+        .animate-flip { animation: flip-in .75s cubic-bezier(.2, .75, .25, 1) both; }
+        .animate-bounce { animation: bounce-in .75s cubic-bezier(.2, .75, .25, 1) both; }
+
+        @keyframes zoom-in {
+            from { opacity: .35; transform: scale(1.22); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes slide-in {
+            from { opacity: .3; transform: translateX(12%); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes rotate-in {
+            from { opacity: .3; transform: scale(.82) rotate(-8deg); }
+            to { opacity: 1; transform: scale(1) rotate(0); }
+        }
+
+        @keyframes float-in {
+            0% { opacity: .3; transform: translateY(28px); }
+            65% { opacity: 1; transform: translateY(-7px); }
+            100% { transform: translateY(0); }
+        }
+
+        @keyframes flip-in {
+            from { opacity: .3; transform: perspective(800px) rotateY(-35deg); }
+            to { opacity: 1; transform: perspective(800px) rotateY(0); }
+        }
+
+        @keyframes bounce-in {
+            0% { opacity: .3; transform: scale(.82); }
+            65% { opacity: 1; transform: scale(1.04); }
+            100% { transform: scale(1); }
+        }
+
+        @media (max-width: 760px) {
+            .app { width: min(100% - 28px, 600px); padding-top: 34px; }
+            .gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+            .stage { min-height: 280px; aspect-ratio: 4 / 3; }
+            .stage-info { right: 18px; bottom: 18px; left: 18px; }
+            .previous { left: 10px; }
+            .next { right: 10px; }
+        }
+
+        @media (max-width: 420px) {
+            .control-heading { align-items: flex-start; flex-direction: column; }
+            .stage-nav { width: 36px; height: 36px; }
+            .stage-info p { max-width: 220px; font-size: .8rem; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+        }
+    </style>
+</head>
+<body>
+    <main class="app">
+        <p class="eyebrow">JavaScript Mini Project</p>
+        <h1>Image Motion Studio</h1>
+        <p class="intro">Pick an artwork, choose an animation, and bring the gallery to life. Use the arrows or thumbnails to explore.</p>
+
+        <section class="studio" aria-label="Interactive image animation gallery">
+            <div class="stage">
+                <img class="featured-image" id="featuredImage" alt="">
+                <button class="stage-nav previous" id="previousButton" type="button" aria-label="Previous image">&#8592;</button>
+                <button class="stage-nav next" id="nextButton" type="button" aria-label="Next image">&#8594;</button>
+                <div class="stage-info">
+                    <div>
+                        <h2 id="imageTitle"></h2>
+                        <p id="imageDescription"></p>
+                    </div>
+                    <span class="counter" id="imageCounter" aria-live="polite"></span>
+                </div>
+            </div>
+
+            <div class="controls">
+                <div class="control-heading">
+                    <h3>Choose an animation</h3>
+                    <button class="autoplay-button" id="autoplayButton" type="button" aria-pressed="false">Play slideshow</button>
+                </div>
+                <div class="effect-list" role="group" aria-label="Image animation effects">
+                    <button class="effect-button" type="button" data-effect="zoom" aria-pressed="true">Zoom</button>
+                    <button class="effect-button" type="button" data-effect="slide" aria-pressed="false">Slide</button>
+                    <button class="effect-button" type="button" data-effect="rotate" aria-pressed="false">Rotate</button>
+                    <button class="effect-button" type="button" data-effect="float" aria-pressed="false">Float</button>
+                    <button class="effect-button" type="button" data-effect="flip" aria-pressed="false">Flip</button>
+                    <button class="effect-button" type="button" data-effect="bounce" aria-pressed="false">Bounce</button>
+                </div>
+            </div>
+        </section>
+
+        <div class="gallery-heading">
+            <h2>Explore the gallery</h2>
+            <p>Click an image to animate it</p>
+        </div>
+        <div class="gallery" id="gallery" aria-label="Artwork thumbnails"></div>
+    </main>
+
+    <script>
+        const artworks = [
+            {
+                title: "Aurora Ridge",
+                description: "A quiet mountain beneath the northern lights.",
+                sky: ["#102b4c", "#7054b8"],
+                scene: '<circle cx="610" cy="145" r="67" fill="#ffe7ad" opacity=".92"/><path d="M0 370 210 145l185 225 145-170 260 195v125H0Z" fill="#263e6a"/><path d="m0 425 230-180 170 190 185-155 215 160v55H0Z" fill="#162844"/><path d="M-20 240Q165 90 340 190T690 165T840 135" fill="none" stroke="#67f0d1" stroke-width="24" opacity=".68"/>'
+            },
+            {
+                title: "Desert Bloom",
+                description: "Warm evening light over rolling desert dunes.",
+                sky: ["#f58e72", "#6f3a70"],
+                scene: '<circle cx="580" cy="155" r="76" fill="#ffe0a2"/><path d="M0 330Q190 205 390 330t450 0v190H0Z" fill="#bd5c62"/><path d="M0 390Q210 270 420 385t420-5v140H0Z" fill="#853f58"/><path d="M0 460Q250 350 480 450t360 0v70H0Z" fill="#522e51"/>'
+            },
+            {
+                title: "Ocean Glass",
+                description: "Deep blue waves under a bright coastal sky.",
+                sky: ["#55d3dc", "#2460a3"],
+                scene: '<circle cx="610" cy="150" r="72" fill="#fff3c1"/><path d="M0 270Q180 220 355 275t445-5v250H0Z" fill="#197da5"/><path d="M0 345q95-65 190 0t190 0 190 0 230 0v175H0Z" fill="#155b88"/><path d="M0 425q100-60 200 0t200 0 200 0 200 0v95H0Z" fill="#103f69"/><path d="M70 320q45-28 90 0t90 0m110 77q45-28 90 0t90 0m85-110q35-22 70 0t70 0" fill="none" stroke="#a9f3ea" stroke-width="9" stroke-linecap="round" opacity=".8"/>'
+            },
+            {
+                title: "Garden Light",
+                description: "Soft sunlight falling across a green garden.",
+                sky: ["#a4e5c4", "#397a82"],
+                scene: '<circle cx="610" cy="155" r="72" fill="#fff2b0"/><path d="M0 320Q180 250 370 320t430 0v200H0Z" fill="#4a9b78"/><path d="M0 385Q210 310 420 390t380-5v135H0Z" fill="#26735f"/><path d="M0 455Q240 360 480 450t320 0v70H0Z" fill="#194e50"/><g fill="#ffd678"><circle cx="180" cy="370" r="12"/><circle cx="245" cy="420" r="9"/><circle cx="680" cy="365" r="12"/><circle cx="745" cy="430" r="10"/></g>'
+            },
+            {
+                title: "City Afterglow",
+                description: "A colorful skyline just after sunset.",
+                sky: ["#fa9b87", "#493873"],
+                scene: '<circle cx="600" cy="145" r="63" fill="#ffdb9a"/><path d="M0 330h100v-95h80v95h65V190h95v140h70V245h92v85h58V160h100v170h80v190H0Z" fill="#343658"/><path d="M0 390h800v130H0Z" fill="#20243d"/><g fill="#ffd987"><path d="M130 260h18v20h-18zm130-40h20v22h-20zm45 0h20v22h-20zm150 45h20v20h-20zm120-65h20v22h-20zm42 0h20v22h-20zm75 95h20v20h-20z"/></g>'
+            },
+            {
+                title: "Cosmic Drift",
+                description: "A little journey through a field of stars.",
+                sky: ["#28215e", "#101326"],
+                scene: '<circle cx="585" cy="210" r="112" fill="#e58ff5" opacity=".88"/><circle cx="585" cy="210" r="82" fill="#6b5ad5"/><ellipse cx="585" cy="210" rx="155" ry="42" fill="none" stroke="#ffce96" stroke-width="12" transform="rotate(-20 585 210)"/><g fill="#fff"><circle cx="130" cy="120" r="4"/><circle cx="260" cy="235" r="5"/><circle cx="370" cy="95" r="3"/><circle cx="710" cy="100" r="5"/><circle cx="715" cy="340" r="4"/><circle cx="180" cy="390" r="5"/><circle cx="425" cy="410" r="3"/><circle cx="85" cy="275" r="3"/></g><path d="M0 465Q220 420 410 465t390 0v55H0Z" fill="#11152b"/>'
+            }
+        ];
+
+        const gallery = document.getElementById("gallery");
+        const featuredImage = document.getElementById("featuredImage");
+        const imageTitle = document.getElementById("imageTitle");
+        const imageDescription = document.getElementById("imageDescription");
+        const imageCounter = document.getElementById("imageCounter");
+        const effectButtons = [...document.querySelectorAll(".effect-button")];
+        const autoplayButton = document.getElementById("autoplayButton");
+        let currentIndex = 0;
+        let currentEffect = "zoom";
+        let slideshowTimer = null;
+
+        function artworkSource(artwork, index) {
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520"><defs><linearGradient id="sky${index}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${artwork.sky[0]}"/><stop offset="1" stop-color="${artwork.sky[1]}"/></linearGradient></defs><rect width="800" height="520" fill="url(#sky${index})"/>${artwork.scene}<rect x="14" y="14" width="772" height="492" rx="20" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="2"/></svg>`;
+            return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+        }
+
+        function playAnimation() {
+            featuredImage.className = "featured-image";
+            void featuredImage.offsetWidth;
+            featuredImage.classList.add(`animate-${currentEffect}`);
+        }
+
+        function showArtwork(index) {
+            currentIndex = (index + artworks.length) % artworks.length;
+            const artwork = artworks[currentIndex];
+            const source = artworkSource(artwork, currentIndex);
+            featuredImage.src = source;
+            featuredImage.alt = artwork.title;
+            imageTitle.textContent = artwork.title;
+            imageDescription.textContent = artwork.description;
+            imageCounter.textContent = `${String(currentIndex + 1).padStart(2, "0")} / ${String(artworks.length).padStart(2, "0")}`;
+
+            [...gallery.children].forEach((thumbnail, thumbnailIndex) => {
+                thumbnail.setAttribute("aria-pressed", String(thumbnailIndex === currentIndex));
+            });
+
+            playAnimation();
+        }
+
+        artworks.forEach((artwork, index) => {
+            const thumbnail = document.createElement("button");
+            thumbnail.className = "thumbnail";
+            thumbnail.type = "button";
+            thumbnail.setAttribute("aria-label", `Show ${artwork.title}`);
+            thumbnail.setAttribute("aria-pressed", "false");
+
+            const image = document.createElement("img");
+            image.src = artworkSource(artwork, index);
+            image.alt = "";
+            image.loading = "lazy";
+
+            const label = document.createElement("span");
+            label.textContent = artwork.title;
+
+            thumbnail.append(image, label);
+            thumbnail.addEventListener("click", () => showArtwork(index));
+            gallery.appendChild(thumbnail);
+        });
+
+        effectButtons.forEach(button => {
+            button.addEventListener("click", () => {
+                currentEffect = button.dataset.effect;
+                effectButtons.forEach(effectButton => {
+                    effectButton.setAttribute("aria-pressed", String(effectButton === button));
+                });
+                playAnimation();
+            });
+        });
+
+        document.getElementById("previousButton").addEventListener("click", () => showArtwork(currentIndex - 1));
+        document.getElementById("nextButton").addEventListener("click", () => showArtwork(currentIndex + 1));
+
+        autoplayButton.addEventListener("click", () => {
+            if (slideshowTimer) {
+                window.clearInterval(slideshowTimer);
+                slideshowTimer = null;
+                autoplayButton.textContent = "Play slideshow";
+                autoplayButton.setAttribute("aria-pressed", "false");
+                return;
+            }
+
+            slideshowTimer = window.setInterval(() => showArtwork(currentIndex + 1), 3000);
+            autoplayButton.textContent = "Pause slideshow";
+            autoplayButton.setAttribute("aria-pressed", "true");
+        });
+
+        showArtwork(currentIndex);
+    </script>
+</body>
+</html>

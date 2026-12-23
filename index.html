@@ -1,0 +1,1455 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muhammad Kashif | Web Designer & Developer Portfolio</title>
+    <meta name="description" content="Portfolio of Muhammad Kashif, Web Designer and Web Developer. Explore responsive websites, JavaScript applications, technical skills, education and contact details.">
+    <meta name="keywords" content="Muhammad Kashif, web designer, web developer, frontend developer, HTML, CSS, JavaScript, portfolio">
+    <meta name="author" content="Muhammad Kashif">
+    <meta name="theme-color" content="#0ea5e9">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Muhammad Kashif | Web Designer & Developer">
+    <meta property="og:description" content="Explore Muhammad Kashif's web design and development portfolio.">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        // Tailwind Configuration for Dark Mode & Custom Colors
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Glassmorphism & Subtle Animations */
+        a, button:not(:disabled) {
+            cursor: pointer;
+        }
+
+        .glass {
+            background: rgba(226, 232, 240, 0.78);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(203, 213, 225, 0.65);
+        }
+        .dark .glass {
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        
+        .glass-card {
+            background: rgba(241, 245, 249, 0.82);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(203, 213, 225, 0.65);
+        }
+        .dark .glass-card {
+            background: rgba(30, 41, 59, 0.5);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(51, 65, 85, 0.5);
+        }
+
+        /* Typing Effect Cursor */
+        .typing-cursor::after {
+            content: '|';
+            animation: blink 1s infinite;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background: #334155;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #0ea5e9;
+        }
+    </style>
+<style>
+.hero-portrait-frame{aspect-ratio:4/5;max-width:420px}
+.hero-portrait-frame img{animation:heroFloat 4s ease-in-out infinite}
+@keyframes heroFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+body{background-image:linear-gradient(125deg,rgba(14,165,233,.045),transparent 38%,rgba(99,102,241,.04));background-size:300% 300%;animation:kashifGradient 18s ease infinite}
+@keyframes kashifGradient{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.reveal{animation:fadeUp .8s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.code-background{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.code-symbol{position:absolute;color:rgba(14,165,233,.14);font-family:Consolas,"Courier New",monospace;font-size:1.75rem;font-weight:700;animation:codeFloat 16s linear infinite}
+.dark .code-symbol{color:rgba(56,189,248,.13)}
+.code-symbol:nth-child(1){left:6%;top:85%;animation-duration:14s}
+.code-symbol:nth-child(2){left:18%;top:110%;animation-delay:-4s;animation-duration:19s}
+.code-symbol:nth-child(3){left:31%;top:95%;animation-delay:-8s;animation-duration:17s}
+.code-symbol:nth-child(4){left:43%;top:120%;animation-delay:-2s;animation-duration:21s}
+.code-symbol:nth-child(5){left:57%;top:105%;animation-delay:-10s;animation-duration:18s}
+.code-symbol:nth-child(6){left:68%;top:115%;animation-delay:-6s;animation-duration:20s}
+.code-symbol:nth-child(7){left:79%;top:90%;animation-delay:-12s;animation-duration:16s}
+.code-symbol:nth-child(8){left:92%;top:108%;animation-delay:-3s;animation-duration:22s}
+.code-symbol:nth-child(9){left:12%;top:55%;animation-delay:-7s;animation-duration:15s}
+.code-symbol:nth-child(10){left:85%;top:45%;animation-delay:-14s;animation-duration:24s}
+@keyframes codeFloat{0%{transform:translateY(0) rotate(0deg);opacity:0}12%{opacity:.8}88%{opacity:.8}100%{transform:translateY(-110vh) rotate(360deg);opacity:0}}
+@media(max-width:640px){#home h1{font-size:2.35rem;line-height:1.2}.glass-card{overflow-wrap:anywhere}}
+@media(prefers-reduced-motion:reduce){body{animation:none}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+#skills .grid>div{position:relative;isolation:isolate;overflow:hidden}
+#skills .grid>div::before{position:absolute;top:-120%;bottom:-120%;left:-55%;z-index:0;width:38%;transform:rotate(24deg) translateX(-160%);background:linear-gradient(90deg,transparent,rgba(255,255,255,.36),transparent);content:"";pointer-events:none;transition:transform .7s cubic-bezier(.2,.75,.25,1)}
+#skills .grid>div>*{position:relative;z-index:1}
+#skills .grid>div:hover{transform:translateY(-8px) scale(1.02);border-color:rgba(14,165,233,.58);box-shadow:0 22px 48px rgba(14,165,233,.17),0 10px 24px rgba(15,23,42,.1)}
+#skills .grid>div:hover::before{transform:rotate(24deg) translateX(570%)}
+.video-preview-wrap{position:relative}
+#projectsGrid .project-card{position:relative;isolation:isolate;transform:translateY(0);transition:transform .35s cubic-bezier(.2,.75,.25,1),box-shadow .35s,border-color .35s}
+#projectsGrid .project-card::before{position:absolute;top:-120%;bottom:-120%;left:-55%;z-index:0;width:38%;transform:rotate(24deg) translateX(-160%);background:linear-gradient(90deg,transparent,rgba(255,255,255,.32),transparent);content:"";pointer-events:none;transition:transform .7s cubic-bezier(.2,.75,.25,1)}
+#projectsGrid .project-card>*{position:relative;z-index:1}
+#projectsGrid .project-card:hover{transform:translateY(-8px) scale(1.015);border-color:rgba(14,165,233,.58);box-shadow:0 24px 55px rgba(14,165,233,.16),0 12px 28px rgba(15,23,42,.12)}
+#projectsGrid .project-card:hover::before{transform:rotate(24deg) translateX(570%)}
+#projectsGrid .project-card h3{transition:color .25s}
+#projectsGrid .project-card:hover h3{color:#0284c7}
+.dark #projectsGrid .project-card::before{background:linear-gradient(90deg,transparent,rgba(56,189,248,.24),transparent)}
+.dark #projectsGrid .project-card:hover{border-color:rgba(56,189,248,.68);box-shadow:0 24px 55px rgba(14,165,233,.24),0 12px 28px rgba(2,6,23,.42)}
+.dark #projectsGrid .project-card:hover h3{color:#38bdf8}
+#projectsGrid .video-preview-wrap video{transition:transform .5s cubic-bezier(.2,.75,.25,1)}
+#projectsGrid .project-card:hover .video-preview-wrap video{transform:scale(1.06)}
+#projectsGrid .project-card:hover .video-eye-button{box-shadow:0 0 0 11px rgba(255,255,255,.2),0 16px 42px rgba(79,70,229,.62),inset 0 1px 5px rgba(255,255,255,.55)}
+.video-preview-wrap::after{position:absolute;inset:0;z-index:1;background:linear-gradient(135deg,rgba(8,15,32,.08),rgba(8,15,32,.32));content:"";pointer-events:none}
+.video-eye-button{position:absolute;top:50%;left:50%;z-index:5;display:grid;width:68px;height:68px;transform:translate(-50%,-50%);place-items:center;border:2px solid rgba(255,255,255,.88);border-radius:50%;background:linear-gradient(145deg,#38bdf8,#4f46e5 70%,#9333ea);color:#fff;font-size:25px;box-shadow:0 0 0 8px rgba(255,255,255,.14),0 12px 35px rgba(37,99,235,.55),inset 0 1px 5px rgba(255,255,255,.48);cursor:pointer;transition:transform .25s,box-shadow .25s,filter .25s}
+.video-eye-button:hover{transform:translate(-50%,-50%) scale(1.12);filter:brightness(1.12);box-shadow:0 0 0 12px rgba(255,255,255,.18),0 16px 42px rgba(79,70,229,.7),inset 0 1px 5px rgba(255,255,255,.55)}
+.video-eye-button:focus-visible{outline:3px solid #7dd3fc;outline-offset:3px}
+.video-preview-modal{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:20px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s,visibility .25s}
+.video-preview-modal.is-open{opacity:1;visibility:visible;pointer-events:auto}
+.video-preview-backdrop{position:absolute;inset:0;border:0;background:rgba(2,6,23,.82);backdrop-filter:blur(12px);cursor:pointer}
+.video-preview-panel{position:relative;width:min(960px,100%);overflow:hidden;border:1px solid rgba(255,255,255,.16);border-radius:24px;background:linear-gradient(145deg,#172033,#080d19);box-shadow:0 30px 100px rgba(0,0,0,.6);transform:translateY(14px) scale(.98);transition:transform .25s}
+.video-preview-modal.is-open .video-preview-panel{transform:translateY(0) scale(1)}
+.video-preview-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 22px;color:white}
+.video-preview-heading p{margin:0 0 4px;color:#7dd3fc;font-size:.7rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+.video-preview-heading h2{margin:0;font-size:clamp(1.1rem,3vw,1.5rem);font-weight:750}
+.video-preview-close{display:grid;width:42px;height:42px;flex:0 0 auto;place-items:center;border:1px solid rgba(255,255,255,.16);border-radius:14px;background:rgba(255,255,255,.08);color:white;cursor:pointer;transition:background .2s,transform .2s}
+.video-preview-close:hover{transform:rotate(90deg);background:#ef4444}
+.video-preview-player{display:block;width:100%;max-height:min(70vh,680px);aspect-ratio:16/9;background:#000;object-fit:contain}
+.video-preview-footer{padding:13px 22px 18px;color:#aab4c7;font-size:.82rem}
+.image-preview-modal{position:fixed;inset:0;z-index:70;display:grid;place-items:center;overflow:auto;padding:18px;opacity:0;visibility:hidden;pointer-events:none;background:rgba(2,6,23,.92);backdrop-filter:blur(14px);transition:opacity .25s,visibility .25s}
+.image-preview-modal.is-open{opacity:1;visibility:visible;pointer-events:auto}
+.image-preview-modal img{display:block;width:auto;height:auto;max-width:min(96vw,1400px);max-height:94vh;object-fit:contain;border-radius:12px;box-shadow:0 28px 90px rgba(0,0,0,.7)}
+.image-preview-close{position:absolute;top:20px;right:20px;z-index:2;display:grid;width:48px;height:48px;place-items:center;border:1px solid rgba(255,255,255,.18);border-radius:50%;background:rgba(15,23,42,.75);color:white;font-size:18px;cursor:pointer;transition:background .2s,transform .2s}
+.image-preview-close:hover{background:#ef4444;transform:rotate(90deg)}
+.uiux-preview-image{cursor:zoom-in}
+@media(max-width:640px){.video-preview-modal{padding:12px}.video-preview-panel{border-radius:18px}.video-preview-heading{padding:14px 16px}.video-preview-footer{padding:11px 16px 15px}.video-eye-button{width:58px;height:58px;font-size:22px}}
+</style></head>
+<body class="bg-slate-100 text-slate-800 dark:bg-slate-900 dark:text-slate-100 font-sans transition-colors duration-300 antialiased selection:bg-brand-500 selection:text-white">
+
+    <div class="code-background" aria-hidden="true">
+        <span class="code-symbol">&lt;/&gt;</span>
+        <span class="code-symbol">{ }</span>
+        <span class="code-symbol">&lt;div&gt;</span>
+        <span class="code-symbol">( )</span>
+        <span class="code-symbol">&lt;/&gt;</span>
+        <span class="code-symbol">{ }</span>
+        <span class="code-symbol">const</span>
+        <span class="code-symbol">=&gt;</span>
+        <span class="code-symbol">&lt;html&gt;</span>
+        <span class="code-symbol">function()</span>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900 px-6 py-3 rounded-xl shadow-2xl font-medium text-sm flex items-center gap-2 transition-all">
+        <i class="fas fa-check-circle text-green-400 dark:text-green-600" id="toastIcon"></i>
+        <span id="toastMsg">Message sent successfully!</span>
+    </div>
+
+    <!-- Header / Navbar -->
+    <header class="fixed top-0 left-0 w-full z-50 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20 glass rounded-b-2xl px-6 mt-2 shadow-sm">
+                <!-- Logo -->
+                <a href="#home" class="text-2xl font-extrabold tracking-tight flex items-center gap-2 group">
+                    <span class="bg-gradient-to-r from-brand-500 to-indigo-600 bg-clip-text text-transparent group-hover:opacity-80 transition-opacity">M. Kashif</span>
+                    <span class="text-brand-500 text-3xl leading-none">.</span>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center space-x-8 font-medium text-sm">
+                    <a href="#home" class="nav-section-link hover:text-brand-500 transition-colors">Home</a>
+                    <a href="#about" class="nav-section-link hover:text-brand-500 transition-colors">About</a>
+                    <a href="#skills" class="nav-section-link hover:text-brand-500 transition-colors">Skills</a>
+                    <a href="#education" class="nav-section-link hover:text-brand-500 transition-colors">Education</a>
+                    <a href="#projects" class="nav-section-link hover:text-brand-500 transition-colors">Projects</a>
+                    <a href="#contact" class="nav-section-link hover:text-brand-500 transition-colors">Contact</a>
+                </nav>
+
+                <!-- Theme Toggle & Action Button -->
+                <div class="hidden md:flex items-center space-x-4">
+                    <button id="themeToggle" aria-label="Toggle Dark Mode" class="p-2.5 rounded-xl bg-slate-200/50 dark:bg-slate-800/80 hover:bg-slate-300 dark:hover:bg-slate-700 transition-colors text-slate-700 dark:text-slate-200">
+                        <i id="themeIcon" class="fas fa-moon text-lg"></i>
+                    </button>
+                    <a href="#contact" class="px-5 py-2.5 rounded-xl bg-brand-500 hover:bg-brand-600 text-white font-semibold text-sm shadow-md shadow-brand-500/20 transition-all transform hover:-translate-y-0.5">
+                        Hire Me
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="flex md:hidden items-center space-x-3">
+                    <button id="mobileThemeToggle" aria-label="Toggle Dark Mode Mobile" class="p-2 rounded-lg bg-slate-200/50 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200">
+                        <i id="mobileThemeIcon" class="fas fa-moon text-lg"></i>
+                    </button>
+                    <button id="menuBtn" aria-label="Open Mobile Menu" class="p-2 rounded-lg text-slate-700 dark:text-slate-200 focus:outline-none">
+                        <i class="fas fa-bars text-2xl" id="menuIcon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Drawer Navigation -->
+        <div id="mobileMenu" class="hidden md:hidden max-w-7xl mx-auto px-4 mt-2">
+            <div class="glass rounded-2xl p-6 shadow-xl flex flex-col space-y-4 font-medium text-center">
+                <a href="#home" class="nav-section-link mobile-link py-2 hover:text-brand-500 transition-colors border-b border-slate-200/50 dark:border-slate-800">Home</a>
+                <a href="#about" class="nav-section-link mobile-link py-2 hover:text-brand-500 transition-colors border-b border-slate-200/50 dark:border-slate-800">About</a>
+                <a href="#skills" class="nav-section-link mobile-link py-2 hover:text-brand-500 transition-colors border-b border-slate-200/50 dark:border-slate-800">Skills</a>
+                <a href="#education" class="nav-section-link mobile-link py-2 hover:text-brand-500 transition-colors border-b border-slate-200/50 dark:border-slate-800">Education</a>
+                <a href="#projects" class="nav-section-link mobile-link py-2 hover:text-brand-500 transition-colors border-b border-slate-200/50 dark:border-slate-800">Projects</a>
+                <a href="#contact" class="nav-section-link mobile-link py-2 hover:text-brand-500 transition-colors">Contact</a>
+                <a href="#contact" class="mobile-link w-full py-3 rounded-xl bg-brand-500 text-white font-semibold shadow-lg shadow-brand-500/20">
+                    Hire Me
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="pt-24 relative z-10">
+        <!-- Hero Section -->
+        <section id="home" class="min-h-[calc(100vh-6rem)] flex items-center justify-center relative overflow-hidden py-12">
+            <!-- Background Glow Decor -->
+            <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-brand-500/10 dark:bg-brand-500/20 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <!-- Text Content -->
+                    <div class="text-center md:text-left space-y-6">
+                        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand-500/10 border border-brand-500/20 text-brand-600 dark:text-brand-500 font-semibold text-xs tracking-wide uppercase">
+                            <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span> Available for Freelance & Full-time
+                        </div>
+                        
+                        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
+                            Hi, I'm <span class="bg-gradient-to-r from-brand-500 to-indigo-600 bg-clip-text text-transparent">Muhammad Kashif</span>
+                        </h1>
+
+                        <h2 class="text-2xl sm:text-3xl font-bold text-slate-600 dark:text-slate-300 h-10 flex items-center justify-center md:justify-start">
+                            <span>I am a&nbsp;</span>
+                            <span id="typedText" class="text-brand-500 typing-cursor"></span>
+                        </h2>
+
+                        <p class="text-slate-600 dark:text-slate-400 text-base sm:text-lg max-w-xl mx-auto md:mx-0 leading-relaxed">
+                           Web Designer & Web Developer 💻✨ I create responsive websites, landing pages, and e-commerce experiences using modern web technologies.
+                        </p>
+
+                        <!-- Action Buttons -->
+                        <div class="flex flex-col sm:flex-row items-center justify-center md:justify-start gap-4 pt-2">
+                            <a href="#contact" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-brand-500 hover:bg-brand-600 text-white font-semibold shadow-lg shadow-brand-500/25 transition-all transform hover:-translate-y-1 text-center">
+                                <i class="fas fa-paper-plane mr-2"></i> Hire Me
+                            </a>
+                            <a href="#projects" class="w-full sm:w-auto px-8 py-3.5 rounded-xl glass-card hover:bg-slate-200/60 dark:hover:bg-slate-800/80 font-semibold transition-all transform hover:-translate-y-1 border text-center">
+                                <i class="fas fa-briefcase mr-2"></i> View Portfolio
+                            </a>
+                            <a href="Muhammad_Kashif_CV_Modern.pdf" download="Muhammad_Kashif_CV_Modern.pdf" class="w-full sm:w-auto px-8 py-3.5 rounded-xl glass-card hover:bg-slate-200/60 dark:hover:bg-slate-800/80 font-semibold transition-all transform hover:-translate-y-1 border text-center">
+                                <i class="fas fa-download mr-2"></i> Download CV
+                            </a>
+                        </div>
+
+                        <!-- Email Badge & Quick Social Links -->
+                        <div class="flex flex-wrap items-center justify-center md:justify-start gap-4 pt-4">
+                            <button onclick="copyEmail('kashifofficial080@gmail.com')" class="px-4 py-2 rounded-xl glass-card text-xs font-semibold hover:text-brand-500 flex items-center gap-2 border transition-all">
+                                <i class="fas fa-envelope text-brand-500"></i>
+                                <span>kashifofficial080@gmail.com</span>
+                                <i class="fas fa-copy text-slate-400 ml-1"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Theme-aware Hero Image -->
+                    <div class="flex justify-center">
+                        <div class="hero-portrait-frame w-full">
+                            <img id="heroLightImage" src="Daylight%20Low-Poly%20Developer%20Workspace.png" alt="Muhammad Kashif developer workspace for light theme" class="block dark:hidden w-full h-full object-cover object-center rounded-3xl shadow-2xl">
+                            <img id="heroDarkImage" src="hero%20section%20dark%20theme%20image.jfif" alt="Muhammad Kashif web developer workspace for dark theme" class="hidden dark:block w-full h-full object-cover object-center rounded-3xl shadow-2xl">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Redesigned About Section (Card Grid - 2 per line) -->
+        <section id="about" class="py-20 relative bg-slate-200/50 dark:bg-slate-800/30">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Section Header -->
+                <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
+                    <h2 class="text-xs font-bold uppercase tracking-widest text-brand-500">About Me</h2>
+                    <p class="text-3xl sm:text-4xl font-extrabold tracking-tight">Professional Overview & Expertise</p>
+                    <div class="w-12 h-1 bg-brand-500 mx-auto rounded-full"></div>
+                </div>
+
+                <!-- 2 per line Grid Cards -->
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- Card 1: Developer & Data Specialist Profile -->
+                    <div class="glass-card p-8 rounded-3xl border border-slate-200/60 dark:border-slate-800 space-y-4 hover:border-brand-500/40 transition-all">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-2xl bg-brand-500/10 text-brand-500 flex items-center justify-center text-xl shrink-0">
+                                <i class="fas fa-user-check"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold">Muhammad Kashif</h3>
+                                <p class="text-xs text-brand-500 font-semibold">Web Developer & Office Specialist</p>
+                            </div>
+                        </div>
+                        <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
+                            A highly versatile digital professional skilled in frontend & backend web technologies, coupled with high-precision office data management. I build modern, user-friendly websites while executing fast, accurate data entry operations.
+                        </p>
+                        <div class="pt-2 flex items-center gap-4 text-xs font-semibold text-slate-500 dark:text-slate-400 border-t border-slate-200/50 dark:border-slate-800">
+                            <span><i class="fas fa-envelope text-brand-500 mr-1"></i> kashifofficial080@gmail.com</span>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: Core Strengths & Work Ethic -->
+                    <div class="glass-card p-8 rounded-3xl border border-slate-200/60 dark:border-slate-800 space-y-4 hover:border-brand-500/40 transition-all">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-2xl bg-indigo-500/10 text-indigo-500 flex items-center justify-center text-xl shrink-0">
+                                <i class="fas fa-bullseye"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold">Core Strengths & Quality</h3>
+                                <p class="text-xs text-indigo-500 font-semibold">Accuracy & Responsiveness</p>
+                            </div>
+                        </div>
+                        <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
+                            Dedicated to delivering careful, accurate work in both web layout code and data spreadsheets. I emphasize clean code architecture, fully responsive web interfaces, timely project delivery, and clear client communication.
+                        </p>
+                        <div class="pt-2 flex items-center gap-4 text-xs font-semibold text-slate-500 dark:text-slate-400 border-t border-slate-200/50 dark:border-slate-800">
+                            <span><i class="fas fa-check text-green-500 mr-1"></i> Careful Data Handling</span>
+                        </div>
+                    </div>
+
+                    <!-- Card 3: Technical Capabilities & Stack -->
+                    <div class="glass-card p-8 rounded-3xl border border-slate-200/60 dark:border-slate-800 space-y-4 hover:border-brand-500/40 transition-all">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center text-xl shrink-0">
+                                <i class="fas fa-layer-group"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold">Key Capabilities & Stack</h3>
+                                <p class="text-xs text-emerald-500 font-semibold">Web & Productivity Tools</p>
+                            </div>
+                        </div>
+                        <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
+                            Proficient in modern web tools including <strong>HTML5, CSS3, JavaScript, Tailwind CSS, Bootstrap, PHP, and jQuery</strong> alongside <strong>MS Excel, MS Word, and Data Entry automation</strong>.
+                        </p>
+                        <div class="pt-2 flex flex-wrap gap-2 text-xs font-medium border-t border-slate-200/50 dark:border-slate-800">
+                            <span class="px-2.5 py-1 rounded-md bg-slate-200/60 dark:bg-slate-800">HTML5/CSS3</span>
+                            <span class="px-2.5 py-1 rounded-md bg-slate-200/60 dark:bg-slate-800">Tailwind/Bootstrap</span>
+                            <span class="px-2.5 py-1 rounded-md bg-slate-200/60 dark:bg-slate-800">PHP/jQuery</span>
+                            <span class="px-2.5 py-1 rounded-md bg-slate-200/60 dark:bg-slate-800">MS Office</span>
+                        </div>
+                    </div>
+
+                    <!-- Card 4: Services Offered & Solutions -->
+                    <div class="glass-card p-8 rounded-3xl border border-slate-200/60 dark:border-slate-800 space-y-4 hover:border-brand-500/40 transition-all">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-2xl bg-purple-500/10 text-purple-500 flex items-center justify-center text-xl shrink-0">
+                                <i class="fas fa-concierge-bell"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold">Services & Solutions</h3>
+                                <p class="text-xs text-purple-500 font-semibold">Custom Web & Admin Work</p>
+                            </div>
+                        </div>
+                        <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
+                            Offering full-suite solutions: Custom Web Development, UI/UX Responsive Redesigns, Data Entry, Excel Workbook/Formula Management, and Word Document Styling & Formatting.
+                        </p>
+                        <div class="pt-2 flex items-center gap-4 text-xs font-semibold text-slate-500 dark:text-slate-400 border-t border-slate-200/50 dark:border-slate-800">
+                            <span><i class="fas fa-tasks text-brand-500 mr-1"></i> Freelance & Contract Ready</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Education Section -->
+        <section id="education" class="py-20 bg-slate-200/50 dark:bg-slate-800/30">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
+                    <h2 class="text-xs font-bold uppercase tracking-widest text-brand-500">Education</h2>
+                    <p class="text-3xl sm:text-4xl font-extrabold tracking-tight">My Learning Journey</p>
+                    <div class="w-12 h-1 bg-brand-500 mx-auto rounded-full"></div>
+                    <p class="text-slate-600 dark:text-slate-400">Education and training that support my work in technology.</p>
+                </div>
+
+                <div class="relative max-w-5xl mx-auto">
+                    <div class="absolute left-[1.375rem] top-6 bottom-6 w-px bg-gradient-to-b from-brand-500/20 via-brand-500 to-indigo-500/20 md:left-1/2" aria-hidden="true"></div>
+                    <div class="space-y-8">
+                        <article class="grid grid-cols-[2.75rem_1fr] items-center gap-x-4 md:grid-cols-[1fr_3.5rem_1fr] md:gap-x-5">
+                            <div class="hidden md:col-start-1 md:block"></div>
+                            <div class="order-1 z-10 flex h-11 w-11 items-center justify-center rounded-full border-4 border-slate-100 bg-amber-500 text-white shadow-lg shadow-amber-500/25 dark:border-slate-800 md:order-2 md:col-start-2" aria-hidden="true">
+                                <i class="fas fa-award text-sm"></i>
+                            </div>
+                            <div class="order-2 rounded-3xl border border-slate-200/60 bg-slate-200/70 p-6 shadow-lg shadow-slate-900/5 transition-all duration-300 hover:-translate-y-1 hover:border-amber-500/40 hover:shadow-xl dark:border-slate-700/70 dark:bg-slate-900/60 md:col-start-3">
+                                <div class="mb-5 flex items-center justify-between gap-3">
+                                    <span class="inline-flex items-center gap-2 rounded-full bg-amber-500/10 px-3 py-1.5 text-xs font-bold text-amber-600 dark:text-amber-400">
+                                        <i class="fas fa-certificate" aria-hidden="true"></i> Matriculation
+                                    </span>
+                                    <span class="text-sm font-bold text-slate-500 dark:text-slate-400">2022</span>
+                                </div>
+                                <div class="flex items-start gap-4">
+                                    <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-amber-500/10 text-xl text-amber-500">
+                                        <i class="fas fa-book" aria-hidden="true"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="text-lg font-bold sm:text-xl">Matriculation</h3>
+                                        <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">Karachi Science Board</p>
+                                    </div>
+                                </div>
+                                <div class="mt-5 border-t border-slate-200/70 pt-4 text-xs font-semibold text-slate-500 dark:border-slate-700 dark:text-slate-400">
+                                    <i class="fas fa-star mr-1.5 text-amber-500" aria-hidden="true"></i> A+ Grade
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="grid grid-cols-[2.75rem_1fr] items-center gap-x-4 md:grid-cols-[1fr_3.5rem_1fr] md:gap-x-5">
+                            <div class="order-2 rounded-3xl border border-slate-200/60 bg-slate-200/70 p-6 shadow-lg shadow-slate-900/5 transition-all duration-300 hover:-translate-y-1 hover:border-brand-500/40 hover:shadow-xl dark:border-slate-700/70 dark:bg-slate-900/60 md:order-1 md:col-start-1">
+                                <div class="mb-5 flex items-center justify-between gap-3">
+                                    <span class="inline-flex items-center gap-2 rounded-full bg-emerald-500/10 px-3 py-1.5 text-xs font-bold text-emerald-600 dark:text-emerald-400">
+                                        <i class="fas fa-check-circle" aria-hidden="true"></i> Completed
+                                    </span>
+                                    <span class="text-sm font-bold text-slate-500 dark:text-slate-400">2023</span>
+                                </div>
+                                <div class="flex items-start gap-4">
+                                    <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-emerald-500/10 text-xl text-emerald-500">
+                                        <i class="fas fa-keyboard" aria-hidden="true"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="text-lg font-bold sm:text-xl">Computer Operator Course</h3>
+                                        <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">Completed in 2023.</p>
+                                    </div>
+                                </div>
+                                <div class="mt-5 border-t border-slate-200/70 pt-4 text-xs font-semibold text-slate-500 dark:border-slate-700 dark:text-slate-400">
+                                    <i class="fas fa-star mr-1.5 text-emerald-500" aria-hidden="true"></i> A Grade
+                                </div>
+                            </div>
+                            <div class="order-1 z-10 flex h-11 w-11 items-center justify-center rounded-full border-4 border-slate-100 bg-brand-500 text-white shadow-lg shadow-brand-500/25 dark:border-slate-800 md:order-2 md:col-start-2" aria-hidden="true">
+                                <i class="fas fa-graduation-cap text-sm"></i>
+                            </div>
+                            <div class="hidden md:col-start-3 md:block"></div>
+                        </article>
+
+                        <article class="grid grid-cols-[2.75rem_1fr] items-center gap-x-4 md:grid-cols-[1fr_3.5rem_1fr] md:gap-x-5">
+                            <div class="hidden md:col-start-1 md:block"></div>
+                            <div class="order-1 z-10 flex h-11 w-11 items-center justify-center rounded-full border-4 border-slate-100 bg-indigo-500 text-white shadow-lg shadow-indigo-500/25 dark:border-slate-800 md:order-2 md:col-start-2" aria-hidden="true">
+                                <i class="fas fa-code text-sm"></i>
+                            </div>
+                            <div class="order-2 rounded-3xl border border-slate-200/60 bg-slate-200/70 p-6 shadow-lg shadow-slate-900/5 transition-all duration-300 hover:-translate-y-1 hover:border-indigo-500/40 hover:shadow-xl dark:border-slate-700/70 dark:bg-slate-900/60 md:col-start-3">
+                                <div class="mb-5 flex items-center justify-between gap-3">
+                                    <span class="inline-flex items-center gap-2 rounded-full bg-indigo-500/10 px-3 py-1.5 text-xs font-bold text-indigo-600 dark:text-indigo-400">
+                                        <i class="fas fa-book-open" aria-hidden="true"></i> Diploma
+                                    </span>
+                                    <span class="text-sm font-bold text-slate-500 dark:text-slate-400">2026</span>
+                                </div>
+                                <div class="flex items-start gap-4">
+                                    <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-indigo-500/10 text-xl text-indigo-500">
+                                        <i class="fas fa-laptop-code" aria-hidden="true"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="text-lg font-bold sm:text-xl">3 Years Diploma</h3>
+                                        <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">Software Engineering<br>GPI Landhi, Karachi</p>
+                                    </div>
+                                </div>
+                                <div class="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-slate-200/70 pt-4 text-xs font-semibold text-slate-500 dark:border-slate-700 dark:text-slate-400">
+                                    <span><i class="fas fa-flag-checkered mr-1.5 text-indigo-500" aria-hidden="true"></i> Expected completion: 2026</span>
+                                    <span><i class="fas fa-star mr-1.5 text-indigo-500" aria-hidden="true"></i> A Grade</span>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="grid grid-cols-[2.75rem_1fr] items-center gap-x-4 md:grid-cols-[1fr_3.5rem_1fr] md:gap-x-5">
+                            <div class="order-2 rounded-3xl border border-slate-200/60 bg-slate-200/70 p-6 shadow-lg shadow-slate-900/5 transition-all duration-300 hover:-translate-y-1 hover:border-purple-500/40 hover:shadow-xl dark:border-slate-700/70 dark:bg-slate-900/60 md:order-1 md:col-start-1">
+                                <div class="mb-5 flex items-center justify-between gap-3">
+                                    <span class="inline-flex items-center gap-2 rounded-full bg-purple-500/10 px-3 py-1.5 text-xs font-bold text-purple-600 dark:text-purple-400">
+                                        <i class="fas fa-certificate" aria-hidden="true"></i> Professional Training
+                                    </span>
+                                    <span class="text-sm font-bold text-slate-500 dark:text-slate-400">2026</span>
+                                </div>
+                                <div class="flex items-start gap-4">
+                                    <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-purple-500/10 text-xl text-purple-500">
+                                        <i class="fas fa-palette" aria-hidden="true"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="text-lg font-bold sm:text-xl">Web Design &amp; Web Development</h3>
+                                        <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">Six-month course · 2026</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="order-1 z-10 flex h-11 w-11 items-center justify-center rounded-full border-4 border-slate-100 bg-purple-500 text-white shadow-lg shadow-purple-500/25 dark:border-slate-800 md:order-2 md:col-start-2" aria-hidden="true">
+                                <i class="fas fa-award text-sm"></i>
+                            </div>
+                            <div class="hidden md:col-start-3 md:block"></div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
+                    <h2 class="text-xs font-bold uppercase tracking-widest text-brand-500">Skills & Expertise</h2>
+                    <p class="text-3xl sm:text-4xl font-extrabold tracking-tight">Technical Proficiency & Services</p>
+                    <div class="w-12 h-1 bg-brand-500 mx-auto rounded-full"></div>
+                </div>
+
+                <!-- Skill Cards Grid -->
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- HTML5 Card -->
+                    <div class="glass-card p-6 rounded-3xl border border-slate-200/60 dark:border-slate-800 hover:-translate-y-2 hover:shadow-xl hover:border-brand-500/50 transition-all duration-300 group flex flex-col justify-between">
+                        <div class="flex items-center gap-4 mb-4">
+                            <div class="w-12 h-12 rounded-2xl bg-orange-500/10 text-orange-500 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                                <i class="fab fa-html5"></i>
+                            </div>
+                            <h3 class="text-xl font-bold">HTML5</h3>
+                        </div>
+                        <p class="text-slate-600 dark:text-slate-400 text-xs leading-relaxed line-clamp-2">
+                            Crafting semantic, structured, and accessible web page architecture.<br>
+                            Ensuring cross-browser compatibility and optimal search engine readiness.
+                        </p>
+                    </div>
+
+                    <!-- CSS3 Card -->
+                    <div class="glass-card p-6 rounded-3xl border border-slate-200/60 dark:border-slate-800 hover:-translate-y-2 hover:shadow-xl hover:border-brand-500/50 transition-all duration-300 group flex flex-col justify-between">
+                        <div class="flex items-center gap-4 mb-4">
+                            <div class="w-12 h-12 rounded-2xl bg-blue-500/10 text-blue-500 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                                <i class="fab fa-css3-alt"></i>
+                            </div>
+                            <h3 class="text-xl font-bold">CSS3</h3>
+                        </div>
+                        <p class="text-slate-600 dark:text-slate-400 text-xs leading-relaxed line-clamp-2">
+                            Designing eye-catching layouts with modern CSS Grid and Flexbox.<br>
+                            Adding smooth UI animations, transitions, and stylish custom themes.
+                        </p>
+                    </div>
+
+                    <!-- JavaScript Card -->
+                    <div class="glass-card p-6 rounded-3xl border border-slate-200/60 dark:border-slate-800 hover:-translate-y-2 hover:shadow-xl hover:border-brand-500/50 transition-all duration-300 group flex flex-col justify-between">
+                        <div class="flex items-center gap-4 mb-4">
+                            <div class="w-12 h-12 rounded-2xl bg-yellow-500/10 text-yellow-500 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                                <i class="fab fa-js"></i>
+                            </div>
+                            <h3 class="text-xl font-bold">JavaScript</h3>
+                        </div>
+                        <p class="text-slate-600 dark:text-slate-400 text-xs leading-relaxed line-clamp-2">
+                            Building dynamic client-side interactivity and asynchronous workflows.<br>
+                            Developing clean ES6+ scripts for intuitive user interface controls.
+                        </p>
+                    </div>
+
+                    <!-- Bootstrap Framework Card -->
+                    <div class="glass-card p-6 rounded-3xl border border-slate-200/60 dark:border-slate-800 hover:-translate-y-2 hover:shadow-xl hover:border-brand-500/50 transition-all duration-300 group flex flex-col justify-between">
+                        <div class="flex items-center gap-4 mb-4">
+                            <div class="w-12 h-12 rounded-2xl bg-purple-500/10 text-purple-500 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                                <i class="fab fa-bootstrap"></i>
+                            </div>
+                            <h3 class="text-xl font-bold">Bootstrap Framework</h3>
+                        </div>
+                        <p class="text-slate-600 dark:text-slate-400 text-xs leading-relaxed line-clamp-2">
+                            Rapidly deploying mobile-first, highly adaptive grid components.<br>
+                            Utilizing pre-styled UI kits to deliver polished client layouts quickly.
+                        </p>
+                    </div>
+
+                    <!-- Tailwind CSS Card -->
+                    <div class="glass-card p-6 rounded-3xl border border-slate-200/60 dark:border-slate-800 hover:-translate-y-2 hover:shadow-xl hover:border-brand-500/50 transition-all duration-300 group flex flex-col justify-between">
+                        <div class="flex items-center gap-4 mb-4">
+                            <div class="w-12 h-12 rounded-2xl bg-sky-500/10 text-sky-500 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                                <i class="aria-hidden">
+                                    <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24"><path d="M12.001 4.8c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.913.228 1.565.89 2.288 1.624C13.666 10.618 15.027 12 18.001 12c3.2 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.913-.228-1.565-.89-2.288-1.624C16.336 6.182 14.975 4.8 12.001 4.8zm-6 7.2c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.913.228 1.565.89 2.288 1.624 1.177 1.194 2.538 2.576 5.512 2.576 3.2 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.913-.228-1.565-.89-2.288-1.624C10.336 13.382 8.975 12 6.001 12z"/></svg>
+                                </i>
+                            </div>
+                            <h3 class="text-xl font-bold">Tailwind CSS</h3>
+                        </div>
+                        <p class="text-slate-600 dark:text-slate-400 text-xs leading-relaxed line-clamp-2">
+                            Developing modern pixel-perfect utility-first custom designs.<br>
+                            Creating seamless dark/light mode themes and lightweight websites.
+                        </p>
+                    </div>
+
+                    <!-- PHP Card -->
+                    <div class="glass-card p-6 rounded-3xl border border-slate-200/60 dark:border-slate-800 hover:-translate-y-2 hover:shadow-xl hover:border-brand-500/50 transition-all duration-300 group flex flex-col justify-between">
+                        <div class="flex items-center gap-4 mb-4">
+                            <div class="w-12 h-12 rounded-2xl bg-indigo-500/10 text-indigo-500 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                                <i class="fab fa-php"></i>
+                            </div>
+                            <h3 class="text-xl font-bold">PHP</h3>
+                        </div>
+                        <p class="text-slate-600 dark:text-slate-400 text-xs leading-relaxed line-clamp-2">
+                            Handling server-side scripting, form submissions, and API logic.<br>
+                            Connecting frontend user inputs with MySQL databases securely.
+                        </p>
+                    </div>
+
+                    <!-- SQL Card -->
+                    <div class="glass-card p-6 rounded-3xl border border-slate-200/60 dark:border-slate-800 hover:-translate-y-2 hover:shadow-xl hover:border-brand-500/50 transition-all duration-300 group flex flex-col justify-between">
+                        <div class="flex items-center gap-4 mb-4">
+                            <div class="w-12 h-12 rounded-2xl bg-amber-500/10 text-amber-500 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                                <i class="fas fa-database"></i>
+                            </div>
+                            <h3 class="text-xl font-bold">SQL</h3>
+                        </div>
+                        <p class="text-slate-600 dark:text-slate-400 text-xs leading-relaxed line-clamp-2">
+                            Writing queries to retrieve, filter, and organize relational data.<br>
+                            Using SQL for common database operations and reports.
+                        </p>
+                    </div>
+
+                    <!-- jQuery Card -->
+                    <div class="glass-card p-6 rounded-3xl border border-slate-200/60 dark:border-slate-800 hover:-translate-y-2 hover:shadow-xl hover:border-brand-500/50 transition-all duration-300 group flex flex-col justify-between">
+                        <div class="flex items-center gap-4 mb-4">
+                            <div class="w-12 h-12 rounded-2xl bg-blue-600/10 text-blue-600 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                                <i class="fas fa-code"></i>
+                            </div>
+                            <h3 class="text-xl font-bold">jQuery</h3>
+                        </div>
+                        <p class="text-slate-600 dark:text-slate-400 text-xs leading-relaxed line-clamp-2">
+                            Simplifying HTML DOM traversal, event handling, and UI effects.<br>
+                            Executing AJAX requests for fast dynamic content updates without reload.
+                        </p>
+                    </div>
+
+                    <!-- Data Entry Card -->
+                    <div class="glass-card p-6 rounded-3xl border border-slate-200/60 dark:border-slate-800 hover:-translate-y-2 hover:shadow-xl hover:border-brand-500/50 transition-all duration-300 group flex flex-col justify-between">
+                        <div class="flex items-center gap-4 mb-4">
+                            <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                                <i class="fas fa-keyboard"></i>
+                            </div>
+                            <h3 class="text-xl font-bold">Data Entry</h3>
+                        </div>
+                        <p class="text-slate-600 dark:text-slate-400 text-xs leading-relaxed line-clamp-2">
+                            Performing high-speed typing with meticulous accuracy and precision.<br>
+                            Cleaning, organizing, and validating large volumes of business records.
+                        </p>
+                    </div>
+
+                    <!-- MS Excel Card -->
+                    <div class="glass-card p-6 rounded-3xl border border-slate-200/60 dark:border-slate-800 hover:-translate-y-2 hover:shadow-xl hover:border-brand-500/50 transition-all duration-300 group flex flex-col justify-between">
+                        <div class="flex items-center gap-4 mb-4">
+                            <div class="w-12 h-12 rounded-2xl bg-green-500/10 text-green-500 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                                <i class="fas fa-file-excel"></i>
+                            </div>
+                            <h3 class="text-xl font-bold">MS Excel</h3>
+                        </div>
+                        <p class="text-slate-600 dark:text-slate-400 text-xs leading-relaxed line-clamp-2">
+                            Managing spreadsheets with complex formulas, sorting, and charts.<br>
+                            Building structured analytical workbooks for administrative reporting.
+                        </p>
+                    </div>
+
+                    <!-- MS Word Card -->
+                    <div class="glass-card p-6 rounded-3xl border border-slate-200/60 dark:border-slate-800 hover:-translate-y-2 hover:shadow-xl hover:border-brand-500/50 transition-all duration-300 group flex flex-col justify-between sm:col-span-2 lg:col-span-1">
+                        <div class="flex items-center gap-4 mb-4">
+                            <div class="w-12 h-12 rounded-2xl bg-blue-700/10 text-blue-700 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                                <i class="fas fa-file-word"></i>
+                            </div>
+                            <h3 class="text-xl font-bold">MS Word</h3>
+                        </div>
+                        <p class="text-slate-600 dark:text-slate-400 text-xs leading-relaxed line-clamp-2">
+                            Creating professionally styled documents, reports, and templates.<br>
+                            Formatting official documentation with proper layout alignment and styles.
+                        </p>
+                    </div>
+
+                    <!-- MS PowerPoint Card -->
+                    <div class="glass-card p-6 rounded-3xl border border-slate-200/60 dark:border-slate-800 hover:-translate-y-2 hover:shadow-xl hover:border-brand-500/50 transition-all duration-300 group flex flex-col justify-between">
+                        <div class="flex items-center gap-4 mb-4">
+                            <div class="w-12 h-12 rounded-2xl bg-orange-500/10 text-orange-500 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                                <i class="fas fa-file-powerpoint"></i>
+                            </div>
+                            <h3 class="text-xl font-bold">MS PowerPoint</h3>
+                        </div>
+                        <p class="text-slate-600 dark:text-slate-400 text-xs leading-relaxed line-clamp-2">
+                            Designing clear, professional presentations with engaging layouts.<br>
+                            Creating animations, charts, and visual slides for business use.
+                        </p>
+                    </div>
+
+                    <!-- Canva Card -->
+                    <div class="glass-card p-6 rounded-3xl border border-slate-200/60 dark:border-slate-800 hover:-translate-y-2 hover:shadow-xl hover:border-brand-500/50 transition-all duration-300 group flex flex-col justify-between">
+                        <div class="flex items-center gap-4 mb-4">
+                            <div class="w-12 h-12 rounded-2xl bg-cyan-500/10 text-cyan-500 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                                <i class="fas fa-palette"></i>
+                            </div>
+                            <h3 class="text-xl font-bold">Canva</h3>
+                        </div>
+                        <p class="text-slate-600 dark:text-slate-400 text-xs leading-relaxed line-clamp-2">
+                            Creating social media graphics, posters, and branded designs.<br>
+                            Producing polished flyers, presentations, and marketing materials.
+                        </p>
+                    </div>
+
+                    <!-- UI/UX Card -->
+                    <div class="glass-card p-6 rounded-3xl border border-slate-200/60 dark:border-slate-800 hover:-translate-y-2 hover:shadow-xl hover:border-brand-500/50 transition-all duration-300 group flex flex-col justify-between">
+                        <div class="flex items-center gap-4 mb-4">
+                            <div class="w-12 h-12 rounded-2xl bg-purple-500/10 text-purple-500 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                                <i class="fas fa-bezier-curve"></i>
+                            </div>
+                            <h3 class="text-xl font-bold">UI/UX Design</h3>
+                        </div>
+                        <p class="text-slate-600 dark:text-slate-400 text-xs leading-relaxed line-clamp-2">
+                            Designing intuitive, accessible, and responsive user interfaces.<br>
+                            Improving user journeys through wireframes, prototypes, and usability.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Showcase Section -->
+        <section id="projects" class="py-20 bg-slate-200/50 dark:bg-slate-800/30">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-12 space-y-3">
+                    <h2 class="text-xs font-bold uppercase tracking-widest text-brand-500">Portfolio</h2>
+                    <p class="text-3xl sm:text-4xl font-extrabold tracking-tight">Web Projects & JavaScript Applications</p>
+                    <div class="w-12 h-1 bg-brand-500 mx-auto rounded-full"></div>
+                    <p class="text-slate-600 dark:text-slate-400">My website projects and nine JavaScript practice applications.</p>
+                </div>
+                <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-4 mb-12">
+                    <button class="filter-btn active px-5 py-2.5 rounded-xl font-semibold text-sm transition-all bg-brand-500 text-white shadow-md shadow-brand-500/20" data-filter="all">All</button>
+                    <button class="filter-btn px-5 py-2.5 rounded-xl font-semibold text-sm transition-all glass-card hover:bg-brand-500 hover:text-white" data-filter="web">Web Projects</button>
+                    <button class="filter-btn px-5 py-2.5 rounded-xl font-semibold text-sm transition-all glass-card hover:bg-brand-500 hover:text-white" data-filter="data">App</button>
+                    <button class="filter-btn px-5 py-2.5 rounded-xl font-semibold text-sm transition-all glass-card hover:bg-brand-500 hover:text-white" data-filter="uiux">UI/UX</button>
+                </div>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="projectsGrid">
+                    <div class="project-card glass-card rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-200/60 dark:border-slate-800 group" data-category="web">
+                        <div class="relative overflow-hidden aspect-video bg-slate-950">
+                            <video class="w-full h-full object-cover" controls playsinline preload="metadata">
+                                <source src="app%20vedio/fully%20reponsive%20web.mp4" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                        </div>
+                        <div class="p-6 space-y-3"><span class="text-xs font-bold text-brand-500 uppercase tracking-wider">Web Project</span><h3 class="text-xl font-bold">Fully Responsive Website</h3><p class="text-slate-600 dark:text-slate-400 text-sm">Responsive website built with HTML and CSS.</p><div class="flex flex-wrap gap-2 pt-2"><span class="px-2.5 py-1 bg-slate-200/60 dark:bg-slate-800 text-xs font-medium rounded-md">HTML5</span><span class="px-2.5 py-1 bg-slate-200/60 dark:bg-slate-800 text-xs font-medium rounded-md">CSS3</span></div></div>
+                    </div>
+                    <div class="project-card glass-card rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-200/60 dark:border-slate-800 group" data-category="web">
+                        <div class="relative overflow-hidden aspect-video bg-slate-950">
+                            <video class="w-full h-full object-cover" controls playsinline preload="metadata">
+                                <source src="app%20vedio/kashif%20electronic.mp4" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                        </div>
+                        <div class="p-6 space-y-3"><span class="text-xs font-bold text-brand-500 uppercase tracking-wider">Web Project</span><h3 class="text-xl font-bold">Kashif Electronics Website</h3><p class="text-slate-600 dark:text-slate-400 text-sm">Responsive electronics website made with HTML, CSS, and Bootstrap.</p><div class="flex flex-wrap gap-2 pt-2"><span class="px-2.5 py-1 bg-slate-200/60 dark:bg-slate-800 text-xs font-medium rounded-md">HTML</span><span class="px-2.5 py-1 bg-slate-200/60 dark:bg-slate-800 text-xs font-medium rounded-md">CSS</span><span class="px-2.5 py-1 bg-slate-200/60 dark:bg-slate-800 text-xs font-medium rounded-md">Bootstrap</span></div></div>
+                    </div>
+                                        <div class="project-card glass-card rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-200/60 dark:border-slate-800 group" data-category="data">
+                        <div class="relative overflow-hidden aspect-video bg-slate-950">
+                            <video class="w-full h-full object-cover" controls playsinline preload="metadata">
+                                <source src="app%20vedio/todoapp.mp4" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                        </div>
+                        <div class="p-6 space-y-3">
+                            <span class="text-xs font-bold text-brand-500 uppercase tracking-wider">JavaScript Web Application</span>
+                            <h3 class="text-xl font-bold">To-Do App</h3>
+                            <p class="text-slate-600 dark:text-slate-400 text-sm">Task add, complete, and delete functionality.</p>
+                            <div class="flex flex-wrap gap-2 pt-2"><span class="px-2.5 py-1 bg-slate-200/60 dark:bg-slate-800 text-xs font-medium rounded-md">HTML</span><span class="px-2.5 py-1 bg-slate-200/60 dark:bg-slate-800 text-xs font-medium rounded-md">CSS</span><span class="px-2.5 py-1 bg-slate-200/60 dark:bg-slate-800 text-xs font-medium rounded-md">JavaScript</span></div>
+                        </div>
+                    </div>                    <div class="project-card glass-card rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-200/60 dark:border-slate-800 group" data-category="data">
+                        <div class="relative overflow-hidden aspect-video bg-slate-950">
+                            <video class="w-full h-full object-cover" controls playsinline preload="metadata">
+                                <source src="app%20vedio/calc.mp4" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                        </div>
+                        <div class="p-6 space-y-3">
+                            <span class="text-xs font-bold text-brand-500 uppercase tracking-wider">JavaScript Web Application</span>
+                            <h3 class="text-xl font-bold">Calculator App</h3>
+                            <p class="text-slate-600 dark:text-slate-400 text-sm">A simple calculator for basic arithmetic operations.</p>
+                            <div class="flex flex-wrap gap-2 pt-2"><span class="px-2.5 py-1 bg-slate-200/60 dark:bg-slate-800 text-xs font-medium rounded-md">HTML</span><span class="px-2.5 py-1 bg-slate-200/60 dark:bg-slate-800 text-xs font-medium rounded-md">CSS</span><span class="px-2.5 py-1 bg-slate-200/60 dark:bg-slate-800 text-xs font-medium rounded-md">JavaScript</span></div>
+                        </div>
+                    </div>                    <div class="project-card glass-card rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-200/60 dark:border-slate-800 group" data-category="data">
+                        <div class="relative overflow-hidden aspect-video bg-slate-950">
+                            <video class="w-full h-full object-cover" controls playsinline preload="metadata">
+                                <source src="app%20vedio/weather.mp4" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                        </div>
+                        <div class="p-6 space-y-3">
+                            <span class="text-xs font-bold text-brand-500 uppercase tracking-wider">JavaScript Web Application</span>
+                            <h3 class="text-xl font-bold">Weather App</h3>
+                            <p class="text-slate-600 dark:text-slate-400 text-sm">Weather information interface with dynamic display.</p>
+                            <div class="flex flex-wrap gap-2 pt-2"><span class="px-2.5 py-1 bg-slate-200/60 dark:bg-slate-800 text-xs font-medium rounded-md">HTML</span><span class="px-2.5 py-1 bg-slate-200/60 dark:bg-slate-800 text-xs font-medium rounded-md">CSS</span><span class="px-2.5 py-1 bg-slate-200/60 dark:bg-slate-800 text-xs font-medium rounded-md">JavaScript</span></div>
+                        </div>
+                    </div>                    <div class="project-card glass-card rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-200/60 dark:border-slate-800 group" data-category="data">
+                        <div class="relative overflow-hidden aspect-video bg-slate-950">
+                            <video class="w-full h-full object-cover" controls playsinline preload="metadata">
+                                <source src="app%20vedio/stopwatch.mp4" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                        </div>
+                        <div class="p-6 space-y-3">
+                            <span class="text-xs font-bold text-brand-500 uppercase tracking-wider">JavaScript Web Application</span>
+                            <h3 class="text-xl font-bold">Stopwatch</h3>
+                            <p class="text-slate-600 dark:text-slate-400 text-sm">Start, pause, and reset stopwatch controls.</p>
+                            <div class="flex flex-wrap gap-2 pt-2"><span class="px-2.5 py-1 bg-slate-200/60 dark:bg-slate-800 text-xs font-medium rounded-md">HTML</span><span class="px-2.5 py-1 bg-slate-200/60 dark:bg-slate-800 text-xs font-medium rounded-md">CSS</span><span class="px-2.5 py-1 bg-slate-200/60 dark:bg-slate-800 text-xs font-medium rounded-md">JavaScript</span></div>
+                        </div>
+                    </div>                    <div class="project-card glass-card rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-200/60 dark:border-slate-800 group" data-category="data">
+                        <div class="relative overflow-hidden aspect-video bg-slate-950">
+                            <video class="w-full h-full object-cover" controls playsinline preload="metadata">
+                                <source src="app%20vedio/theme.mp4" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                        </div>
+                        <div class="p-6 space-y-3">
+                            <span class="text-xs font-bold text-brand-500 uppercase tracking-wider">JavaScript Web Application</span>
+                            <h3 class="text-xl font-bold">Theme Switch</h3>
+                            <p class="text-slate-600 dark:text-slate-400 text-sm">Switch the page between light and dark themes.</p>
+                            <div class="flex flex-wrap gap-2 pt-2"><span class="px-2.5 py-1 bg-slate-200/60 dark:bg-slate-800 text-xs font-medium rounded-md">HTML</span><span class="px-2.5 py-1 bg-slate-200/60 dark:bg-slate-800 text-xs font-medium rounded-md">CSS</span><span class="px-2.5 py-1 bg-slate-200/60 dark:bg-slate-800 text-xs font-medium rounded-md">JavaScript</span></div>
+                        </div>
+                    </div>                    <div class="project-card glass-card rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-200/60 dark:border-slate-800 group" data-category="data">
+                        <div class="relative overflow-hidden aspect-video bg-slate-950">
+                            <video class="w-full h-full object-cover" controls playsinline preload="metadata">
+                                <source src="app%20vedio/luckydrow.mp4" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                        </div>
+                        <div class="p-6 space-y-3">
+                            <span class="text-xs font-bold text-brand-500 uppercase tracking-wider">JavaScript Web Application</span>
+                            <h3 class="text-xl font-bold">Lucky Draw Game</h3>
+                            <p class="text-slate-600 dark:text-slate-400 text-sm">A small interactive lucky draw game.</p>
+                            <div class="flex flex-wrap gap-2 pt-2"><span class="px-2.5 py-1 bg-slate-200/60 dark:bg-slate-800 text-xs font-medium rounded-md">HTML</span><span class="px-2.5 py-1 bg-slate-200/60 dark:bg-slate-800 text-xs font-medium rounded-md">CSS</span><span class="px-2.5 py-1 bg-slate-200/60 dark:bg-slate-800 text-xs font-medium rounded-md">JavaScript</span></div>
+                        </div>
+                    </div>                    <div class="project-card glass-card rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-200/60 dark:border-slate-800 group" data-category="data">
+                        <div class="relative overflow-hidden aspect-video bg-slate-950">
+                            <video class="w-full h-full object-cover" controls playsinline preload="metadata">
+                                <source src="app%20vedio/imageanimation.mp4" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                        </div>
+                        <div class="p-6 space-y-3">
+                            <span class="text-xs font-bold text-brand-500 uppercase tracking-wider">JavaScript Web Application</span>
+                            <h3 class="text-xl font-bold">Image Animation</h3>
+                            <p class="text-slate-600 dark:text-slate-400 text-sm">Click images to trigger an interactive image animation.</p>
+                            <div class="flex flex-wrap gap-2 pt-2"><span class="px-2.5 py-1 bg-slate-200/60 dark:bg-slate-800 text-xs font-medium rounded-md">HTML</span><span class="px-2.5 py-1 bg-slate-200/60 dark:bg-slate-800 text-xs font-medium rounded-md">CSS</span><span class="px-2.5 py-1 bg-slate-200/60 dark:bg-slate-800 text-xs font-medium rounded-md">JavaScript</span></div>
+                        </div>
+                    </div>                    <div class="project-card glass-card rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-200/60 dark:border-slate-800 group" data-category="data">
+                        <div class="relative overflow-hidden aspect-video bg-slate-950">
+                            <video class="w-full h-full object-cover" controls playsinline preload="metadata">
+                                <source src="app%20vedio/age%20clac.mp4" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                        </div>
+                        <div class="p-6 space-y-3">
+                            <span class="text-xs font-bold text-brand-500 uppercase tracking-wider">JavaScript Web Application</span>
+                            <h3 class="text-xl font-bold">Age Calculator</h3>
+                            <p class="text-slate-600 dark:text-slate-400 text-sm">Calculate your age from your date of birth.</p>
+                            <div class="flex flex-wrap gap-2 pt-2"><span class="px-2.5 py-1 bg-slate-200/60 dark:bg-slate-800 text-xs font-medium rounded-md">HTML</span><span class="px-2.5 py-1 bg-slate-200/60 dark:bg-slate-800 text-xs font-medium rounded-md">CSS</span><span class="px-2.5 py-1 bg-slate-200/60 dark:bg-slate-800 text-xs font-medium rounded-md">JavaScript</span></div>
+                        </div>
+                    </div>
+                    <div class="project-card glass-card rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-200/60 dark:border-slate-800 group" data-category="data">
+                        <div class="relative overflow-hidden aspect-video bg-slate-950">
+                            <video class="w-full h-full object-cover" controls playsinline preload="metadata">
+                                <source src="app%20vedio/student%20mangmentent%20system.mp4" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                        </div>
+                        <div class="p-6 space-y-3">
+                            <span class="text-xs font-bold text-brand-500 uppercase tracking-wider">JavaScript Web Application</span>
+                            <h3 class="text-xl font-bold">Student Management System</h3>
+                            <p class="text-slate-600 dark:text-slate-400 text-sm">Manage student records with add, update, and delete functionality.</p>
+                            <div class="flex flex-wrap gap-2 pt-2"><span class="px-2.5 py-1 bg-slate-200/60 dark:bg-slate-800 text-xs font-medium rounded-md">HTML</span><span class="px-2.5 py-1 bg-slate-200/60 dark:bg-slate-800 text-xs font-medium rounded-md">CSS</span><span class="px-2.5 py-1 bg-slate-200/60 dark:bg-slate-800 text-xs font-medium rounded-md">JavaScript</span></div>
+                        </div>
+                    </div>
+                        <div class="project-card glass-card rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-200/60 dark:border-slate-800 group" data-category="uiux">
+                            <div class="relative overflow-hidden aspect-video bg-slate-950">
+                                <video class="w-full h-full object-cover" controls playsinline preload="metadata" poster="uiux/kashif-fashion-preview.svg">
+                                    <source src="uiux/Kashif%20Fashion.mp4" type="video/mp4">
+                                    Your browser does not support the video tag.
+                                </video>
+                            </div>
+                            <div class="p-6 space-y-3">
+                                <span class="text-xs font-bold text-brand-500 uppercase tracking-wider">UI/UX Design</span>
+                                <h3 class="text-xl font-bold">Kashif Fashion UI/UX Design</h3>
+                                <p class="text-slate-600 dark:text-slate-400 text-sm">A clean, accessible fashion UI/UX design with a video walkthrough.</p>
+                                <div class="flex flex-wrap gap-2 pt-2"><span class="px-2.5 py-1 bg-slate-200/60 dark:bg-slate-800 text-xs font-medium rounded-md">Figma</span><span class="px-2.5 py-1 bg-slate-200/60 dark:bg-slate-800 text-xs font-medium rounded-md">Wireframe</span><span class="px-2.5 py-1 bg-slate-200/60 dark:bg-slate-800 text-xs font-medium rounded-md">Prototype</span></div>
+                            </div>
+                        </div>
+                        <div class="project-card glass-card rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-200/60 dark:border-slate-800 group" data-category="uiux">
+                            <div class="relative overflow-hidden aspect-video bg-slate-950">
+                                <video class="w-full h-full object-cover" controls playsinline preload="metadata" poster="uiux/kashif-rost-preview.svg">
+                                    <source src="uiux/KASHIFROST.mp4" type="video/mp4">
+                                    Your browser does not support the video tag.
+                                </video>
+                            </div>
+                            <div class="p-6 space-y-3">
+                                <span class="text-xs font-bold text-brand-500 uppercase tracking-wider">UI/UX Design</span>
+                                <h3 class="text-xl font-bold">Kashif Rost UI/UX Design</h3>
+                                <p class="text-slate-600 dark:text-slate-400 text-sm">A modern UI/UX design for Kashif Rost, with a video walkthrough.</p>
+                                <div class="flex flex-wrap gap-2 pt-2"><span class="px-2.5 py-1 bg-slate-200/60 dark:bg-slate-800 text-xs font-medium rounded-md">Figma</span><span class="px-2.5 py-1 bg-slate-200/60 dark:bg-slate-800 text-xs font-medium rounded-md">Wireframe</span><span class="px-2.5 py-1 bg-slate-200/60 dark:bg-slate-800 text-xs font-medium rounded-md">Prototype</span></div>
+                            </div>
+                        </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Custom Interactive Contact Form Section -->
+        <section id="contact" class="py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
+                    <h2 class="text-xs font-bold uppercase tracking-widest text-brand-500">Contact</h2>
+                    <p class="text-3xl sm:text-4xl font-extrabold tracking-tight">Send Me A Direct Message</p>
+                    <div class="w-12 h-1 bg-brand-500 mx-auto rounded-full"></div>
+                </div>
+
+                <div class="grid lg:grid-cols-12 gap-12 items-start">
+                    <!-- Direct Contact Info Card -->
+                    <div class="lg:col-span-5 space-y-6">
+                        <h3 class="text-2xl font-bold">Get In Touch</h3>
+                        <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+                            Have a web project or data entry task? Send a message directly using the contact form, or reach out via email.
+                        </p>
+
+                        <div class="space-y-4 pt-2">
+                            <!-- Name Card -->
+                            <div class="flex items-center justify-between glass-card p-4 rounded-2xl border border-slate-200/60 dark:border-slate-800">
+                                <div class="flex items-center gap-4">
+                                    <div class="w-12 h-12 rounded-xl bg-brand-500/10 text-brand-500 flex items-center justify-center text-xl shrink-0">
+                                        <i class="fas fa-user"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Developer Name</p>
+                                        <p class="font-semibold text-sm sm:text-base">Muhammad Kashif</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Email Card -->
+                            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=kashifofficial080@gmail.com" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between glass-card p-4 rounded-2xl border border-slate-200/60 dark:border-slate-800 hover:border-brand-500 transition-colors">
+                                <div class="flex items-center gap-4">
+                                    <div class="w-12 h-12 rounded-xl bg-indigo-500/10 text-indigo-500 flex items-center justify-center text-xl shrink-0">
+                                        <i class="fas fa-envelope"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Direct Email</p>
+                                        <p class="font-semibold text-sm sm:text-base">kashifofficial080@gmail.com</p>
+                                    </div>
+                                </div>
+                                <i class="fas fa-arrow-up-right-from-square text-slate-400"></i>
+                            </a>
+
+                            <!-- WhatsApp Card -->
+                            <a href="https://wa.me/923173138665?text=Hello%20Muhammad%20Kashif%2C%20I%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 glass-card p-4 rounded-2xl border border-slate-200/60 dark:border-slate-800 hover:border-emerald-500 transition-colors">
+                                <div class="w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center text-xl shrink-0"><i class="fab fa-whatsapp"></i></div>
+                                <div>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">WhatsApp</p>
+                                    <p class="font-semibold text-sm sm:text-base">0317 3138665</p>
+                                </div>
+                                <i class="fas fa-arrow-up-right-from-square text-slate-400 ml-auto"></i>
+                            </a>
+
+                            <!-- LinkedIn Card -->
+                            <a href="https://www.linkedin.com/in/muhammad-kashif-4baa15445/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 glass-card p-4 rounded-2xl border border-slate-200/60 dark:border-slate-800 hover:border-blue-500 transition-colors">
+                                <div class="w-12 h-12 rounded-xl bg-blue-500/10 text-blue-500 flex items-center justify-center text-xl shrink-0"><i class="fab fa-linkedin-in"></i></div>
+                                <div>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">LinkedIn</p>
+                                    <p class="font-semibold text-sm sm:text-base">Muhammad Kashif</p>
+                                </div>
+                                <i class="fas fa-arrow-up-right-from-square text-slate-400 ml-auto"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Custom Interactive Contact Form -->
+                    <div class="lg:col-span-7 glass-card p-6 sm:p-8 rounded-3xl border border-slate-200/60 dark:border-slate-800 shadow-sm relative overflow-hidden">
+                        <form id="contactForm" action="https://formspree.io/f/mzegkgng" class="space-y-6" method="POST">
+                            <p class="text-sm text-slate-500 dark:text-slate-400">When you select Send Message, your default email app opens with the message ready. Press Send in that app to deliver it.</p>
+                            <div class="grid sm:grid-cols-2 gap-6">
+                                <!-- Your Name -->
+                                <div class="space-y-2">
+                                    <label for="senderName" class="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">Your Name</label>
+                                    <input type="text" id="senderName" name="name" autocomplete="name" required placeholder="Muhammad Kashif" class="w-full px-4 py-3 rounded-xl bg-slate-100/70 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-brand-500 dark:focus:border-brand-500 text-sm transition-colors">
+                                </div>
+                                <!-- Your Email -->
+                                <div class="space-y-2">
+                                    <label for="senderEmail" class="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">Your Email</label>
+                                    <input type="email" id="senderEmail" name="email" autocomplete="email" required placeholder="kashifofficial080@gmail.com" class="w-full px-4 py-3 rounded-xl bg-slate-100/70 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-brand-500 dark:focus:border-brand-500 text-sm transition-colors">
+                                </div>
+                            </div>
+
+                            <!-- Subject -->
+                            <div class="space-y-2">
+                                <label for="senderSubject" class="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">Subject</label>
+                                <input type="text" id="senderSubject" name="subject" required placeholder="Project Inquiry / Job Opportunity" class="w-full px-4 py-3 rounded-xl bg-slate-100/70 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-brand-500 dark:focus:border-brand-500 text-sm transition-colors">
+                            </div>
+
+                            <!-- Message -->
+                            <div class="space-y-2">
+                                <label for="senderMessage" class="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">Message</label>
+                                <textarea id="senderMessage" name="message" rows="5" required placeholder="Hi Muhammad Kashif, I would like to discuss a project..." class="w-full px-4 py-3 rounded-xl bg-slate-100/70 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-brand-500 dark:focus:border-brand-500 text-sm transition-colors resize-none"></textarea>
+                            </div>
+
+                            <!-- Submit Button -->
+                            <button type="submit" id="submitBtn" class="w-full py-4 rounded-xl bg-brand-500 hover:bg-brand-600 text-white font-bold text-sm shadow-lg shadow-brand-500/25 transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-2">
+                                <i class="fas fa-paper-plane"></i>
+                                <span>Send Message</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-8 border-t border-slate-200/60 dark:border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left text-xs text-slate-500 dark:text-slate-400">
+            <p>&copy; 2026 Muhammad Kashif. All rights reserved.</p>
+            <p>Email: <a href="https://mail.google.com/mail/?view=cm&fs=1&to=kashifofficial080@gmail.com" target="_blank" rel="noopener noreferrer" class="text-brand-500 hover:underline">kashifofficial080@gmail.com</a></p>
+        </div>
+    </footer>
+
+    <!-- Scroll To Top Button -->
+    <button id="scrollTopBtn" aria-label="Scroll to top" class="fixed bottom-6 right-6 w-12 h-12 rounded-full bg-brand-500 text-white shadow-xl flex items-center justify-center opacity-0 pointer-events-none transition-all duration-300 hover:bg-brand-600 z-40">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <div id="videoPreviewModal" class="video-preview-modal" role="dialog" aria-modal="true" aria-labelledby="videoPreviewTitle">
+        <button class="video-preview-backdrop" type="button" aria-label="Close video preview"></button>
+        <section class="video-preview-panel">
+            <div class="video-preview-heading">
+                <div>
+                    <p>Project video preview</p>
+                    <h2 id="videoPreviewTitle"></h2>
+                </div>
+                <button class="video-preview-close" type="button" aria-label="Close video preview">
+                    <i class="fas fa-times" aria-hidden="true"></i>
+                </button>
+            </div>
+            <video id="videoPreviewPlayer" class="video-preview-player" controls playsinline preload="metadata">
+                Your browser does not support the video tag.
+            </video>
+            <div class="video-preview-footer" id="videoPreviewStatus" aria-live="polite">Enjoy the project preview. Use the video controls to play or pause.</div>
+        </section>
+    </div>
+
+    <!-- Fullscreen UI/UX Image Preview -->
+    <div id="imagePreviewModal" class="image-preview-modal" role="dialog" aria-modal="true" aria-label="Kashif Fashion UI/UX full preview">
+        <button id="imagePreviewClose" class="image-preview-close" type="button" aria-label="Close image preview">
+            <i class="fas fa-times" aria-hidden="true"></i>
+        </button>
+        <img id="imagePreviewPlayer" src="" alt="Kashif Fashion UI/UX full preview">
+    </div>
+
+    <!-- Project Preview Modal -->
+    <div id="projectModal" class="fixed inset-0 z-50 flex items-center justify-center px-4 opacity-0 pointer-events-none transition-opacity duration-300">
+        <!-- Backdrop -->
+        <div onclick="closeModal()" class="absolute inset-0 bg-slate-900/60 backdrop-blur-sm"></div>
+        
+        <!-- Modal Content Container -->
+        <div class="relative glass-card bg-slate-100 dark:bg-slate-900 rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl z-10 border border-slate-200/60 dark:border-slate-800 max-h-[90vh] overflow-y-auto space-y-6">
+            <button onclick="closeModal()" class="absolute top-6 right-6 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 text-xl">
+                <i class="fas fa-times"></i>
+            </button>
+
+            <img id="modalImg" src="" alt="Project Preview" class="w-full aspect-video object-cover rounded-2xl">
+            
+            <div class="space-y-3">
+                <h3 id="modalTitle" class="text-2xl font-bold"></h3>
+                <p id="modalDesc" class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed"></p>
+                <div id="modalTags" class="flex flex-wrap gap-2 pt-2"></div>
+            </div>
+
+            <div class="flex items-center gap-4 pt-4 border-t border-slate-200/60 dark:border-slate-800">
+                <a href="#contact" onclick="closeModal()" class="px-6 py-2.5 rounded-xl bg-brand-500 hover:bg-brand-600 text-white font-semibold text-sm transition-all flex items-center gap-2">
+                    <i class="fas fa-paper-plane"></i> Inquire About Project
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        // Contact form: opens the visitor's email application with the message filled in.
+        // A server-side service is required for silent website-to-email delivery.
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('senderName').value.trim();
+            const email = document.getElementById('senderEmail').value.trim();
+            const subject = document.getElementById('senderSubject').value.trim();
+            const message = document.getElementById('senderMessage').value.trim();
+            if (!name || !email || !subject || !message) {
+                showToast('Please complete all fields before sending.');
+                return;
+            }
+            const body = `Name: ${name}\nReply email: ${email}\n\n${message}`;
+            const mailto = `mailto:kashifofficial080@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+            showToast('Your email app will open with your message. Please press Send there.');
+            window.location.href = mailto;
+        }
+
+        // Toast display helper
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMsg').textContent = message;
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3500);
+        }
+
+        // Copy Email to Clipboard helper
+        async function copyEmail(email) {
+            try {
+                if (navigator.clipboard && window.isSecureContext) {
+                    await navigator.clipboard.writeText(email);
+                } else {
+                    const tempInput = document.createElement('textarea');
+                    tempInput.value = email;
+                    tempInput.style.position = 'fixed';
+                    tempInput.style.opacity = '0';
+                    document.body.appendChild(tempInput);
+                    tempInput.select();
+                    const copied = document.execCommand('copy');
+                    tempInput.remove();
+                    if (!copied) throw new Error('Clipboard unavailable');
+                }
+                showToast('Email copied to clipboard!');
+            } catch (error) {
+                showToast('Could not copy automatically. Email: ' + email);
+            }
+        }
+
+        // Theme Toggle Logic
+        const themeToggleBtn = document.getElementById('themeToggle');
+        const themeIcon = document.getElementById('themeIcon');
+        const mobileThemeToggleBtn = document.getElementById('mobileThemeToggle');
+        const mobileThemeIcon = document.getElementById('mobileThemeIcon');
+
+        function setTheme(isDark) {
+            if (isDark) {
+                document.documentElement.classList.add('dark');
+                themeIcon.className = 'fas fa-sun text-yellow-400';
+                mobileThemeIcon.className = 'fas fa-sun text-yellow-400';
+                localStorage.setItem('theme', 'dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+                themeIcon.className = 'fas fa-moon text-lg';
+                mobileThemeIcon.className = 'fas fa-moon text-lg';
+                localStorage.setItem('theme', 'light');
+            }
+        }
+
+        const savedTheme = localStorage.getItem('theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+            setTheme(true);
+        } else {
+            setTheme(false);
+        }
+
+        themeToggleBtn.addEventListener('click', () => {
+            setTheme(!document.documentElement.classList.contains('dark'));
+        });
+        mobileThemeToggleBtn.addEventListener('click', () => {
+            setTheme(!document.documentElement.classList.contains('dark'));
+        });
+
+        // Mobile Drawer
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const menuIcon = document.getElementById('menuIcon');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        const navSectionLinks = document.querySelectorAll('.nav-section-link');
+        const pageSections = document.querySelectorAll('main > section[id]');
+
+        function updateActiveNavLink() {
+            let activeSection = Array.from(pageSections).reverse().find(section =>
+                section.getBoundingClientRect().top <= 110
+            ) || pageSections[0];
+
+            if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
+                activeSection = pageSections[pageSections.length - 1];
+            }
+
+            navSectionLinks.forEach(link => {
+                const isActive = link.getAttribute('href') === `#${activeSection.id}`;
+                link.classList.toggle('text-brand-500', isActive);
+                if (isActive) {
+                    link.setAttribute('aria-current', 'location');
+                } else {
+                    link.removeAttribute('aria-current');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', updateActiveNavLink, { passive: true });
+        window.addEventListener('load', updateActiveNavLink);
+        updateActiveNavLink();
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            menuIcon.className = mobileMenu.classList.contains('hidden') ? 'fas fa-bars text-2xl' : 'fas fa-times text-2xl';
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuIcon.className = 'fas fa-bars text-2xl';
+            });
+        });
+
+        // Dynamic Typing Effect tailored for Muhammad Kashif
+        const typedTextElement = document.getElementById('typedText');
+        const titles = [
+            'Web Designer',
+            'Web Developer',
+            'Frontend Developer',
+            'Responsive Web Designer',
+            'MS Office Specialist',
+            'Data Entry Specialist'
+        ];
+        let titleIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+
+        function typeEffect() {
+            const currentTitle = titles[titleIndex];
+            
+            if (isDeleting) {
+                typedTextElement.textContent = currentTitle.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                typedTextElement.textContent = currentTitle.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            let typingSpeed = isDeleting ? 40 : 90;
+
+            if (!isDeleting && charIndex === currentTitle.length) {
+                typingSpeed = 2000;
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                titleIndex = (titleIndex + 1) % titles.length;
+                typingSpeed = 400;
+            }
+
+            setTimeout(typeEffect, typingSpeed);
+        }
+
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) { window.addEventListener('load', typeEffect); } else { typedTextElement.textContent = 'Web Designer & Developer'; }
+
+        // Portfolio Filter
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const projectCards = document.querySelectorAll('.project-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => {
+                    b.classList.remove('active', 'bg-brand-500', 'text-white');
+                    b.classList.add('glass-card');
+                });
+
+                btn.classList.add('active', 'bg-brand-500', 'text-white');
+                btn.classList.remove('glass-card');
+
+                const filter = btn.getAttribute('data-filter');
+
+                projectCards.forEach(card => {
+                    const category = card.getAttribute('data-category');
+                    if (filter === 'all' || category === filter) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Modal Functionality
+        const modal = document.getElementById('projectModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalDesc = document.getElementById('modalDesc');
+        const modalImg = document.getElementById('modalImg');
+        const modalTags = document.getElementById('modalTags');
+
+        function openModal(title, desc, imgSrc, tags) {
+            modalTitle.textContent = title;
+            modalDesc.textContent = desc;
+            modalImg.src = imgSrc;
+            
+            modalTags.innerHTML = '';
+            tags.forEach(tag => {
+                const tagSpan = document.createElement('span');
+                tagSpan.className = 'px-3 py-1 bg-brand-500/10 text-brand-500 text-xs font-semibold rounded-lg';
+                tagSpan.textContent = tag;
+                modalTags.appendChild(tagSpan);
+            });
+
+            modal.classList.remove('opacity-0', 'pointer-events-none');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            modal.classList.add('opacity-0', 'pointer-events-none');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Fullscreen UI/UX image preview
+        const imagePreviewModal = document.getElementById('imagePreviewModal');
+        const imagePreviewPlayer = document.getElementById('imagePreviewPlayer');
+        const imagePreviewClose = document.getElementById('imagePreviewClose');
+        const uiuxPreviewImages = document.querySelectorAll('.uiux-preview-image');
+        let lastImagePreviewTrigger = null;
+
+        function openImagePreview(src, alt, trigger) {
+            lastImagePreviewTrigger = trigger;
+            imagePreviewPlayer.src = src;
+            imagePreviewPlayer.alt = alt;
+            imagePreviewModal.classList.add('is-open');
+            document.body.style.overflow = 'hidden';
+            imagePreviewClose.focus();
+        }
+
+        function closeImagePreview() {
+            imagePreviewModal.classList.remove('is-open');
+            imagePreviewPlayer.removeAttribute('src');
+            document.body.style.overflow = 'auto';
+            if (lastImagePreviewTrigger) {
+                lastImagePreviewTrigger.focus();
+            }
+        }
+
+        uiuxPreviewImages.forEach(image => {
+            image.addEventListener('click', () => openImagePreview(image.src, image.alt, image));
+            image.addEventListener('keydown', event => {
+                if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    openImagePreview(image.src, image.alt, image);
+                }
+            });
+        });
+        imagePreviewClose.addEventListener('click', closeImagePreview);
+        imagePreviewModal.addEventListener('click', event => {
+            if (event.target === imagePreviewModal) {
+                closeImagePreview();
+            }
+        });
+
+        // Video preview overlay
+        const videoPreviewModal = document.getElementById('videoPreviewModal');
+        const videoPreviewPlayer = document.getElementById('videoPreviewPlayer');
+        const videoPreviewTitle = document.getElementById('videoPreviewTitle');
+        const videoPreviewStatus = document.getElementById('videoPreviewStatus');
+        const videoPreviewCloseButtons = videoPreviewModal.querySelectorAll('.video-preview-backdrop, .video-preview-close');
+        let lastVideoPreviewTrigger = null;
+
+        document.querySelectorAll('#projectsGrid video').forEach(video => {
+            const preview = document.createElement('button');
+            const title = video.closest('.project-card').querySelector('h3').textContent.trim();
+            preview.type = 'button';
+            preview.className = 'video-eye-button';
+            preview.setAttribute('aria-label', `Open video preview: ${title}`);
+            preview.title = `Open video preview: ${title}`;
+            preview.innerHTML = '<i class="fas fa-eye" aria-hidden="true"></i>';
+            video.parentElement.classList.add('video-preview-wrap');
+            video.parentElement.appendChild(preview);
+
+            preview.addEventListener('click', () => {
+                const source = video.querySelector('source');
+                const videoUrl = video.currentSrc || (source && source.src);
+                if (!videoUrl) {
+                    return;
+                }
+
+                lastVideoPreviewTrigger = preview;
+                videoPreviewTitle.textContent = title;
+                videoPreviewStatus.textContent = 'Enjoy the project preview. Use the video controls to play or pause.';
+                videoPreviewPlayer.src = videoUrl;
+                videoPreviewModal.classList.add('is-open');
+                document.body.style.overflow = 'hidden';
+                videoPreviewCloseButtons[1].focus();
+                const playback = videoPreviewPlayer.play();
+                if (playback && typeof playback.catch === 'function') {
+                    playback.catch(error => {
+                        videoPreviewStatus.textContent = error.name === 'NotAllowedError'
+                            ? 'Automatic playback was blocked. Use the play control to start the video.'
+                            : 'This video could not be played. Check that the file uses a browser-supported video format.';
+                        console.error('Video preview playback failed:', error);
+                    });
+                }
+            });
+        });
+
+        function closeVideoPreview() {
+            videoPreviewPlayer.pause();
+            videoPreviewPlayer.removeAttribute('src');
+            videoPreviewPlayer.load();
+            videoPreviewModal.classList.remove('is-open');
+            document.body.style.overflow = 'auto';
+            if (lastVideoPreviewTrigger) {
+                lastVideoPreviewTrigger.focus();
+            }
+        }
+
+        videoPreviewCloseButtons.forEach(button => {
+            button.addEventListener('click', closeVideoPreview);
+        });
+
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape') {
+                if (imagePreviewModal.classList.contains('is-open')) {
+                    closeImagePreview();
+                } else if (videoPreviewModal.classList.contains('is-open')) {
+                    closeVideoPreview();
+                } else if (!modal.classList.contains('pointer-events-none')) {
+                    closeModal();
+                }
+            }
+        });
+
+        // Scroll To Top
+        const scrollTopBtn = document.getElementById('scrollTopBtn');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 400) {
+                scrollTopBtn.classList.remove('opacity-0', 'pointer-events-none');
+            } else {
+                scrollTopBtn.classList.add('opacity-0', 'pointer-events-none');
+            }
+        });
+
+        scrollTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>
